@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SB Guincho 24h - Campos dos Goytacazes e Região</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #333;
+        }
+
+        /* Cores */
+        :root {
+            --primary: #e63946;
+            --secondary: #1e3c72;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --accent: #f39c12;
+            --whatsapp: #25d366;
+        }
+
+        /* HERO SECTION - TUDO VISÍVEL SEM ROLAR */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 2rem 5%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .chegada-rapida {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+            border: 4px solid var(--accent);
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            margin: 0 auto 1.5rem;
+            border-radius: 60px;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+            display: block;
+            font-size: 1.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .hero h2 {
+            font-size: 1.6rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #fff;
+            font-weight: 400;
+        }
+
+        .hero h2 strong {
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        .hero h3 {
+            font-size: 1.3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+
+        /* INFO BADGES */
+        .info-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid var(--accent);
+            border-radius: 50px;
+            padding: 0.8rem 1.8rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .badge-destaque {
+            background: var(--accent);
+            color: var(--dark);
+            border: 2px solid white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            padding: 1rem 2.5rem;
+            animation: pulse 1.5s infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .badge-destaque:hover {
+            transform: scale(1.05);
+            background: #e67e22;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* BOTÕES GIGANTES */
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .btn {
+            padding: 1.5rem;
+            border-radius: 80px;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 3px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-ligar {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-ligar:hover {
+            background-color: #c82333;
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(230, 57, 70, 0.4);
+        }
+
+        .btn-sub {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            font-size: 1.3rem;
+            padding: 1rem;
+        }
+
+        /* DIFERENCIAIS RÁPIDOS */
+        .diferenciais {
+            background: white;
+            padding: 3rem 5%;
+        }
+
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .dif-item {
+            padding: 1rem;
+        }
+
+        .dif-item h3 {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        .dif-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* SERVIÇOS */
+        .servicos {
+            padding: 3rem 5%;
+            background: var(--light);
+        }
+
+        .servicos h2 {
+            text-align: center;
+            color: var(--secondary);
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .servico-item {
+            background: white;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 10px;
+            border-bottom: 4px solid var(--primary);
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .servico-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .servico-icone {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* PROVA SOCIAL - AVALIAÇÕES */
+        .avaliacoes {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .avaliacoes h2 {
+            text-align: center;
+            color: var(--secondary);
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .avaliacoes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .avaliacao-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--accent);
+        }
+
+        .avaliacao-estrelas {
+            color: #f1c40f;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .avaliacao-texto {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .avaliacao-autor {
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .avaliacao-cidade {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* FAQ */
+        .faq {
+            padding: 4rem 5%;
+            background: var(--light);
+        }
+
+        .faq h2 {
+            text-align: center;
+            color: var(--secondary);
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .faq-pergunta {
+            padding: 1.5rem;
+            background: var(--secondary);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+
+        .faq-pergunta:hover {
+            background: #2c4b7a;
+        }
+
+        .faq-resposta {
+            padding: 1.5rem;
+            display: none;
+            border-top: 2px solid var(--primary);
+            background: white;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-resposta {
+            display: block;
+        }
+
+        /* LOCALIZAÇÃO */
+        .localizacao {
+            background: var(--secondary);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .localizacao h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .cidades {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .cidade {
+            background: rgba(255,255,255,0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            border: 1px solid var(--accent);
+        }
+
+        .endereco {
+            font-size: 1.2rem;
+            margin: 1.5rem 0;
+            line-height: 1.8;
+        }
+
+        .mapa-container {
+            max-width: 600px;
+            margin: 2rem auto 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        /* RODAPÉ */
+        footer {
+            background: var(--dark);
+            color: #ccc;
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        /* BOTÕES FIXOS MOBILE */
+        .mobile-buttons {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            display: none;
+        }
+
+        .mobile-btn {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        .mobile-btn-whatsapp {
+            background: #25d366;
+        }
+
+        .mobile-btn-ligar {
+            background: #e63946;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .chegada-rapida {
+                font-size: 1.8rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.1rem;
+            }
+            
+            .hero h3 {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                font-size: 1.5rem;
+                padding: 1rem;
+            }
+            
+            .diferenciais-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .badge {
+                font-size: 0.9rem;
+                padding: 0.5rem 1rem;
+            }
+            
+            .badge-destaque {
+                font-size: 1.2rem;
+                padding: 0.8rem 1.5rem;
+            }
+
+            .mobile-buttons {
+                display: flex;
+            }
+
+            body {
+                padding-bottom: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="chegada-rapida">
+            ⚡ 10 MINUTOS
+        </div>
+        
+        <h1>
+            SB GUINCHO E REBOQUE 24 HORAS
+            <span>Campos dos Goytacazes • São João da Barra • São Francisco de Itabapoana e TODA REGIÃO!</span>
+        </h1>
+        
+        <h2>
+            <strong>🚛 Veículos leves, utilitários e pesados</strong>
+        </h2>
+
+        <h3>
+            🧾 Emitimos nota fiscal para reembolso • 💳 Aceitamos PIX, débito e crédito
+        </h3>
+
+        <!-- BOTÕES PRINCIPAIS -->
+        <div class="btn-container">
+            <a href="https://wa.me/5522999999999" class="btn btn-whatsapp">
+                📱 WHATSAPP 24h
+            </a>
+            <a href="tel:5522999999999" class="btn btn-ligar">
+                📞 LIGAR AGORA
+            </a>
+            <a href="https://wa.me/5522999999999?text=Olá!%20Gostaria%20de%20um%20orçamento%20grátis" class="btn btn-sub">
+                💰 ORÇAMENTO GRÁTIS
+            </a>
+        </div>
+
+        <!-- INFO BADGES -->
+        <div class="info-badges">
+            <span class="badge">🚛 LEVES E PESADOS</span>
+            <span class="badge">🧾 NOTA FISCAL</span>
+            <span class="badge">💳 PIX • CRÉDITO • DÉBITO</span>
+            <span class="badge badge-destaque">💰 ORÇAMENTO GRÁTIS</span>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="diferenciais">
+        <div class="diferenciais-grid">
+            <div class="dif-item">
+                <div class="dif-icon">⏱️</div>
+                <h3>10 MINUTOS</h3>
+                <p>Chegada rápida</p>
+            </div>
+            <div class="dif-item">
+                <div class="dif-icon">💳</div>
+                <h3>TODOS PAGAMENTOS</h3>
+                <p>PIX, crédito e débito</p>
+            </div>
+            <div class="dif-item">
+                <div class="dif-icon">🧾</div>
+                <h3>NOTA FISCAL</h3>
+                <p>Para reembolso</p>
+            </div>
+            <div class="dif-item">
+                <div class="dif-icon">💰</div>
+                <h3>ORÇAMENTO GRÁTIS</h3>
+                <p>Sem compromisso</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="servicos">
+        <h2>🚨 NOSSOS SERVIÇOS 24 HORAS</h2>
+        <div class="servicos-grid">
+            <div class="servico-item">
+                <div class="servico-icone">🚛</div>
+                <div>Guincho 24h</div>
+                <small>Leves e pesados</small>
+            </div>
+            <div class="servico-item">
+                <div class="servico-icone">⛽</div>
+                <div>Pane Seca</div>
+                <small>Entrega de combustível</small>
+            </div>
+            <div class="servico-item">
+                <div class="servico-icone">🔋</div>
+                <div>Auxílio Partida</div>
+                <small>Chupeta 24h</small>
+            </div>
+            <div class="servico-item">
+                <div class="servico-icone">🛞</div>
+                <div>Troca de Pneus</div>
+                <small>Rápida e segura</small>
+            </div>
+            <div class="servico-item">
+                <div class="servico-icone">🏍️</div>
+                <div>Transporte Motos</div>
+                <small>Motos e triciclos</small>
+            </div>
+            <div class="servico-item">
+                <div class="servico-icone">🚚</div>
+                <div>Destombamento</div>
+                <small>Veículos tombados</small>
+            </div>
+            <div class="servico-item">
+                <div class="servico-icone">🔧</div>
+                <div>Pane Mecânica</div>
+                <small>Reparos básicos</small>
+            </div>
+            <div class="servico-item">
+                <div class="servico-icone">📦</div>
+                <div>Entrega 0km</div>
+                <small>Carros novos</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROVA SOCIAL - AVALIAÇÕES -->
+    <section class="avaliacoes">
+        <h2>⭐ O QUE DIZEM NOSSOS CLIENTES</h2>
+        <div class="avaliacoes-grid">
+            <div class="avaliacao-card">
+                <div class="avaliacao-estrelas">★★★★★</div>
+                <div class="avaliacao-texto">"Serviço super rápido, atendimento perfeito e o melhor e mais justo valor que encontrei! Super indico!"</div>
+                <div class="avaliacao-autor">Carlos A. Silva</div>
+                <div class="avaliacao-cidade">Campos dos Goytacazes</div>
+            </div>
+            <div class="avaliacao-card">
+                <div class="avaliacao-estrelas">★★★★★</div>
+                <div class="avaliacao-texto">"Fui bem atendido desde o primeiro contato, motorista muito atencioso. Parabéns pelo time de profissionais."</div>
+                <div class="avaliacao-autor">Maria F. Santos</div>
+                <div class="avaliacao-cidade">São João da Barra</div>
+            </div>
+            <div class="avaliacao-card">
+                <div class="avaliacao-estrelas">★★★★★</div>
+                <div class="avaliacao-texto">"A empresa é excelente e chegou rápido pra me socorrer, apesar de ser horário de grande movimento. Motorista gente boa."</div>
+                <div class="avaliacao-autor">João P. Oliveira</div>
+                <div class="avaliacao-cidade">São Francisco de Itabapoana</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ - PERGUNTAS FREQUENTES -->
+    <section class="faq">
+        <h2>❓ PERGUNTAS FREQUENTES</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-pergunta" onclick="toggleFAQ(this)">
+                    <span>⏱️ Quanto tempo leva para o guincho chegar?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-resposta">
+                    Nosso compromisso é com a agilidade! Chegamos em até 10 minutos em áreas centrais e até 30 minutos em regiões mais afastadas. Priorizamos sua segurança.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-pergunta" onclick="toggleFAQ(this)">
+                    <span>📍 Quais cidades vocês atendem?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-resposta">
+                    Atendemos 24 horas em Campos dos Goytacazes, São João da Barra, São Francisco de Itabapoana e TODA A REGIÃO Norte Fluminense, incluindo rodovias e área rural.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-pergunta" onclick="toggleFAQ(this)">
+                    <span>🚛 Vocês atendem veículos pesados?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-resposta">
+                    Sim! Temos guinchos preparados para veículos leves, utilitários e pesados como caminhões, ônibus e carretas. Equipamento adequado para cada necessidade.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-pergunta" onclick="toggleFAQ(this)">
+                    <span>🧾 Vocês emitem nota fiscal?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-resposta">
+                    Sim! Emitimos nota fiscal de todos os serviços para facilitar seu reembolso junto à seguradora. Basta solicitar no momento do atendimento.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-pergunta" onclick="toggleFAQ(this)">
+                    <span>💳 Quais formas de pagamento?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-resposta">
+                    Aceitamos PIX, cartão de crédito, cartão de débito e dinheiro. Facilidade total para você!
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-pergunta" onclick="toggleFAQ(this)">
+                    <span>💰 O orçamento é realmente grátis?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-resposta">
+                    Sim! Nosso orçamento é 100% gratuito e sem compromisso. Ligue ou mande WhatsApp que te passamos o valor sem nenhuma cobrança.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCALIZAÇÃO -->
+    <section class="localizacao">
+        <h3>📍 ONDE ESTAMOS</h3>
+        <div class="cidades">
+            <span class="cidade">Campos dos Goytacazes</span>
+            <span class="cidade">São João da Barra</span>
+            <span class="cidade">São Francisco de Itabapoana</span>
+            <span class="cidade">Toda Região</span>
+        </div>
+        
+        <div class="endereco">
+            🏢 Av. Alberto Torres, 862 - Centro<br>
+            Campos dos Goytacazes – RJ • CEP: 28035-581
+        </div>
+
+        <div class="mapa-container">
+            <iframe 
+                width="100%" 
+                height="250" 
+                style="border:0" 
+                loading="lazy"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117599.38632061853!2d-41.42269395!3d-22.9024491!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xbem6b2f8293c5b%3A0x6b1b3b3b3b3b3b3b!2sAv.%20Alberto%20Torres%2C%20862%20-%20Centro%2C%20Campos%20dos%20Goytacazes%20-%20RJ!5e0!3m2!1spt-BR!2sbr!4v1620000000000!5m2!1spt-BR!2sbr">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>© 2025 SB Guincho e Reboque - 24 horas todos os dias</p>
+        <p style="margin-top: 0.5rem;">📱 (22) 99999-9999 | 📧 contato@sbguincho.com.br</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">🏢 Av. Alberto Torres, 862 - Centro • Campos dos Goytacazes - RJ</p>
+    </footer>
+
+    <!-- BOTÕES FIXOS MOBILE -->
+    <div class="mobile-buttons">
+        <a href="https://wa.me/5522999999999" class="mobile-btn mobile-btn-whatsapp">📱 WHATSAPP 24h</a>
+        <a href="tel:5522999999999" class="mobile-btn mobile-btn-ligar">📞 LIGAR AGORA</a>
+    </div>
+
+    <script>
+        // Função para o FAQ
+        function toggleFAQ(elemento) {
+            const item = elemento.parentNode;
+            item.classList.toggle('active');
+            
+            const seta = elemento.querySelector('span:last-child');
+            if (item.classList.contains('active')) {
+                seta.textContent = '▲';
+            } else {
+                seta.textContent = '▼';
+            }
+        }
+    </script>
+</body>
+</html>
